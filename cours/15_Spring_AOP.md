@@ -110,13 +110,22 @@ tn.esprit.autoloc.services → dans ce package
 ```
 
 ## 6. Le code : les 3 aspects du TP
-**1. La dépendance (`pom.xml`) :** `spring-boot-starter-aop` (le nom utilisé en TP). En Spring Boot 4, elle a peut-être été renommée `spring-boot-starter-aspectj` : vérifie dans ton projet.
+**1. La dépendance (`pom.xml`) :** le nom dépend de la version de Spring Boot.
+- Spring Boot 3 (le nom utilisé en TP) : `spring-boot-starter-aop`
+- **Spring Boot 4** : elle a été renommée **`spring-boot-starter-aspectj`** (vérifié dans la documentation officielle de Spring Boot 4.0)
+
+```xml
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-aspectj</artifactId>   <!-- Spring Boot 4 -->
+</dependency>
+```
 
 **2. L'activation (classe principale) :**
 
 ```java
 @SpringBootApplication
-@EnableAspectJAutoProxy          // active les aspects (demandée dans le cours)
+@EnableAspectJAutoProxy          // active les aspects (demandée dans le cours ; Spring Boot l'active déjà tout seul)
 public class AutolocApplication { ... }
 ```
 

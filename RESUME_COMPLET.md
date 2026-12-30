@@ -274,7 +274,7 @@ public class VehiculeRestController {
 @Scheduled(cron = "*/30 * * * * *")
 public void afficherNombre() { log.info("Véhicules : {}", vehiculeRepository.count()); }
 
-// AOP (cours 15) : dépendance spring-boot-starter-aop
+// AOP (cours 15) : dépendance spring-boot-starter-aop (Spring Boot 3) / spring-boot-starter-aspectj (Spring Boot 4)
 @Aspect @Component @Slf4j
 public class LoggingAspect {
     @Before("execution(* tn.esprit.autoloc.services.*.*(..))")
